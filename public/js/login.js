@@ -28,6 +28,16 @@ form.addEventListener("submit", async (event) => {
 
         localStorage.setItem("token", data.token);
         
+        const name =
+            data.user?.username ||
+            data.user?.name ||
+            data.user?.nom ||
+            data.username ||
+            data.name ||
+            "Utilisateur";
+
+        localStorage.setItem("userName", name);
+
         feedback.textContent = "Connexion réussie. Redirection...";
         feedback.className = "feedback success";
 

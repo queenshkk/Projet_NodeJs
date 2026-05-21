@@ -27,37 +27,38 @@
             <a href="about.html">À propos</a>
         </nav>
 
+      
         <div class="auth-dropdown">
             <button id="auth-btn" class="connect" type="button">
                 <i class="fa-solid fa-user"></i>
-                S'identifier
+                Compte
             </button>
 
-            <div id="auth-menu" class="auth-menu">
-                <a href="register.html">
-                    <i class="fa-solid fa-user-plus"></i>
+           <div class="auth-menu" id="auth-menu">
+                <a href="register.html" id="register-link">
+                    <i class="fa-solid fa-user-plus" aria-hidden="true"></i>
                     S'inscrire
                 </a>
 
-                <a href="login.html">
-                    <i class="fa-solid fa-right-to-bracket"></i>
+                <a href="login.html" id="login-link">
+                    <i class="fa-solid fa-right-to-bracket" aria-hidden="true"></i>
                     Se connecter
                 </a>
 
-                <button id="logout-btn" type="button">
-                    <i class="fa-solid fa-right-from-bracket"></i>
+                <a href="logout.html" id="logout-link">
+                    <i class="fa-solid fa-right-from-bracket" aria-hidden="true"></i>
                     Se déconnecter
-                </button>
+                </a>
             </div>
         </div>
     </header>
 
-    <main class="container">
+    <main class="auth-page">
         <section class="auth-card">
             <h1>Inscription</h1>
             <p>Créez un compte pour sauvegarder vos films favoris.</p>
 
-            <form id="register-form">
+            <form id="register-form" class="auth-form">
                 <label for="name">Nom</label>
                 <input id="name" name="name" type="text" required>
 

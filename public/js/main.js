@@ -1,5 +1,11 @@
 const authBtn = document.getElementById("auth-btn");
 const authMenu = document.getElementById("auth-menu");
+const userName = localStorage.getItem("userName");
+
+const token = localStorage.getItem("token");
+const logoutLink = document.getElementById("logout-link");
+const loginLink = document.getElementById("login-link");
+const registerLink = document.getElementById("register-link");
 
 if (authBtn && authMenu) {
     authBtn.addEventListener("click", () => {
@@ -13,12 +19,38 @@ if (authBtn && authMenu) {
     });
 }
 
+if (authBtn) {
+    if (token && userName) {
+        authBtn.innerHTML = `
+            <i class="fa-solid fa-user"></i>
+            ${userName}
+        `;
+    } else {
+        authBtn.innerHTML = `
+            <i class="fa-solid fa-user"></i>
+            Compte
+        `;
+    }
+}
+
+if (token && userName) {
+    if (logoutLink) logoutLink.style.display = "block";
+    if (loginLink) loginLink.style.display = "none";
+    if (registerLink) registerLink.style.display = "none";
+} else {
+    if (logoutLink) logoutLink.style.display = "none";
+    if (loginLink) loginLink.style.display = "block";
+    if (registerLink) registerLink.style.display = "block";
+
+}
+
 const logoutBtn = document.getElementById("logout-btn");
 
 if (logoutBtn) {
     logoutBtn.addEventListener("click", () => {
         localStorage.removeItem("token");
         localStorage.removeItem("user");
+        localStorage.removeItem("userName");
 
         window.location.href = "index.html";
     });
@@ -47,13 +79,6 @@ if (searchInput && searchBtn) {
         }
     });
 }
-
-const popularMovies = [
-    "Harry Potter",
-    "Aladdin",
-    "Astérix et Obélix",
-    "Batman"
-];
 
 const movieGrid = document.querySelector("#popular-movies");
 

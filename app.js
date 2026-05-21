@@ -4,6 +4,8 @@ import usersRoutes from "./routes/users.routes.js";
 import authRoutes from "./routes/auth.routes.js";
 import favoritesRoutes from "./routes/favorites.routes.js";
 import moviesRoutes from "./routes/movies.routes.js";
+
+
 import errorMiddleware from "./middlewares/error.middleware.js";
 
 dotenv.config();

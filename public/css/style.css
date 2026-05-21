@@ -89,8 +89,9 @@ button, input {
 .auth-menu {
     display: none;
     position: absolute;
-    top: 50px;
+    top: 45px;
     right: 0;
+    z-index: 2000;
 
     min-width: 190px;
     background-color: #27242a;
@@ -384,12 +385,10 @@ button, input {
 }
 
 .auth-page {
-    min-height: 100vh;
     display: flex;
-    align-items: center;
     justify-content: center;
 
-    padding: 30px;
+    padding: 110px 30px 40px;
 }
 
 .auth-card, .content-card {
@@ -412,6 +411,18 @@ button, input {
 .auth-card p, .content-card p {
     color: #d1d5db;
     margin-bottom: 15px;
+}
+
+.logout-card {
+    text-align: center;
+}
+
+.logout-card .auth-link {
+    margin-top: 15px;
+}
+
+.logout-card button {
+    width: 100%;
 }
 
 form {
